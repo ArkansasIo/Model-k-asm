@@ -7,6 +7,8 @@ class TestVirtualHardware(unittest.TestCase):
         c=h.run_bell(200)
         self.assertEqual(c["01"],0); self.assertEqual(c["10"],0)
         self.assertEqual(c["00"]+c["11"],200)
+        # An ideal Bell state must produce both correlated outcomes.
+        self.assertGreater(c["00"],50); self.assertGreater(c["11"],50)
     def test_linear_topology(self):
         h=VirtualHardware(VirtualHardwareConfig(qubits=4))
         h.reset()

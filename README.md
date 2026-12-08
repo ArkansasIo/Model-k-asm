@@ -20,6 +20,7 @@ The quantum subsystem is now a first-class research layer rather than a single Q
 
 ## Current documents
 
+- [Full documentation index](docs/index.md)
 - [2026 research refresh](docs/2026_RESEARCH_REFRESH.md)
 - [Aethernox v2 64-bit architecture](docs/64BIT_ARCHITECTURE_V2.md)
 - [2026 hardware and memory plan](docs/2026_HARDWARE_AND_MEMORY_PLAN.md)

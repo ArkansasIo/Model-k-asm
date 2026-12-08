@@ -1,3 +1,4 @@
+#include <stddef.h>
 #include "model_qk.h"
 
 static void add_bytes(uint32_t *sum, const uint8_t *p, size_t n) {

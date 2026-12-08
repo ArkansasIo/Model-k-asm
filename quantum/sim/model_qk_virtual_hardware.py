@@ -26,7 +26,9 @@ class VirtualHardware:
         self.reset()
 
     def reset(self):
-        self.q = StateVector(self.config.qubits, seed=self.config.seed)
+        # Draw a fresh measurement seed from the hardware RNG on every reset so
+        # each shot is independent, while the whole run stays reproducible.
+        self.q = StateVector(self.config.qubits, seed=self.rng.getrandbits(64))
 
     def _noise(self):
         return self.rng.random() < self.config.gate_error

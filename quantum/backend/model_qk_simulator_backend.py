@@ -25,11 +25,11 @@ class ModelQKSimulatorBackend:
         self.qubits = qubits
         self.state = StateVector(qubits)
 
-    def reset(self) -> None:
-        self.state.reset()
+    def reset(self, seed: int | None = None) -> None:
+        self.state = StateVector(self.qubits, seed=seed)
 
     def run_operations(self, operations: list[tuple], shots: int = 1024, seed: int | None = None) -> dict[str, Any]:
-        self.reset()
+        self.reset(seed)
         for op in operations:
             name, *args = op
             if name == "X":
@@ -43,10 +43,11 @@ class ModelQKSimulatorBackend:
             elif name == "SWAP":
                 self.state.swap(args[0], args[1])
             elif name == "RESET":
-                self.state.reset_qubit(args[0])
+                if self.state.measure(args[0]):
+                    self.state.x(args[0])
             else:
                 raise ValueError(f"Unsupported simulator operation: {name}")
-        counts = self.state.measure_all(shots=shots, seed=seed)
+        counts = self.state.sample(shots)
         return {"backend": self.name, "qubits": self.qubits, "shots": shots, "counts": counts}
 
 

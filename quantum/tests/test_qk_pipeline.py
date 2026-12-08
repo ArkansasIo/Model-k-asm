@@ -25,6 +25,7 @@ class TestQKPipeline(unittest.TestCase):
         result = bell_state(128, 7)
         self.assertEqual(result["shots"], 128)
         self.assertEqual(sum(result["counts"].values()), 128)
+        self.assertEqual(set(result["counts"]), {"00", "11"})
 
 
 if __name__ == "__main__":

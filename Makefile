@@ -4,7 +4,10 @@
 
 OUTPUT_EX := output/ex
 
+.PHONY: test compile compile-test quantum-test quantum-procedural quantum-virtual clean
+
 test:
+	mkdir -p $(OUTPUT_EX)
 	iverilog -g2012 -o $(OUTPUT_EX)/model_k_tb rtl/gates.sv rtl/adders.sv rtl/alu.sv rtl/registers.sv rtl/memory.sv rtl/cpu.sv rtl/model_k.sv tb/model_k_tb.sv
 	vvp $(OUTPUT_EX)/model_k_tb
 
@@ -21,8 +24,8 @@ quantum-procedural:
 	python quantum/apps/procedural_generator.py --seed 20261011 --qubits 4 --depth 12 --algorithm variational
 
 quantum-virtual:
-	python quantum/apps/virtual_hardware.py --qubits 4 --shots 1024 --seed 20261011
+	PYTHONPATH=. python quantum/apps/virtual_hardware.py --qubits 4 --shots 1024 --seed 20261011
 
 clean:
-	rm -rf $(OUTPUT_EX)
+	rm -f $(OUTPUT_EX)/model_k_tb
 	$(MAKE) -C compile clean
