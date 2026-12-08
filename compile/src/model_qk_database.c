@@ -26,7 +26,9 @@ size_t qk_record_encode(const QKRecord *r,uint8_t out[64]){
     uint32_t s=0;for(int i=0;i<63;i++)s+=out[i];out[63]=(uint8_t)s;return 64;
 }
 int qk_record_decode(QKRecord *r,const uint8_t in[64]){
-    if(!r||!in)return 0;uint32_t s=0;for(int i=0;i<63;i++)s+=in[i];
+    if(!r||!in)return 0;
+    uint32_t s=0;
+    for(int i=0;i<63;i++)s+=in[i];
     if((uint8_t)s!=in[63])return 0;
     r->record_id=get32(in);r->record_type=get16(in+4);r->flags=get16(in+6);r->schema_version=get16(in+8);
     r->status=get16(in+10);r->logical_value=get64(in+12);r->payload_length=get32(in+20);
